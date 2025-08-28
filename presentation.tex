@@ -1,0 +1,170 @@
+\documentclass{beamer}
+
+% % Option 1 - Madrid with Beaver colors
+% \usetheme{Madrid}
+% \usecolortheme{beaver}
+
+% Option 2 - Berlin with Orchid colors
+% \usetheme{Berlin}
+% \usecolortheme{orchid}
+
+% % Option 3 - Singapore with Whale colors
+% \usetheme{Singapore}
+% \usecolortheme{whale}
+
+% % Option 4 - Dresden with Spruce colors
+\usetheme{Dresden}
+\usecolortheme{spruce}
+
+% % Option 5 - Frankfurt with Dolphin colors
+% \usetheme{Frankfurt}
+% \usecolortheme{dolphin}
+
+% % Use the Madrid theme with a blue color scheme
+% \usetheme{Copenhagen}
+% \usecolortheme{default}
+
+% Title page info
+\title{High Fidelity Synthetic Data Generation \\ Salesforce Compass Program 2025}
+\author{Sai Sandesh, Gavish Bansal, Ayush Raina}
+\institute{Indian Institute of Science, Bangalore}
+\usepackage{graphicx}
+\usepackage{algorithm2e}
+\usepackage{algpseudocode}
+\titlegraphic{
+    \hspace*{-1cm}
+    \includegraphics[height=2.5cm]{Images/image.png}
+    \hspace{0.5cm}
+    \includegraphics[height=2.5cm]{Images/IISC.png}
+}
+\date{\today}
+
+% Remove navigation symbols
+\setbeamertemplate{navigation symbols}{}
+
+% Add page numbers
+\setbeamertemplate{footline}[frame number]
+
+% Start document
+\begin{document}
+
+% Title frame
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% Outline frame
+\begin{frame}{Outline}
+    \tableofcontents
+\end{frame}
+
+\section{Introduction}
+\begin{frame}{Introduction}
+    \begin{itemize}
+        \item Synthetic data = artificially generated data mimicking real data
+        \item Applications: privacy preservation, augmentation, testing
+        \item Challenge: maintaining statistical fidelity to original data
+    \end{itemize}
+\end{frame}
+
+\section{Problem Definition}
+\begin{frame}{Mathematical Formulation}
+    Given:
+    \begin{itemize}
+        \item Original dataset $D = \{x_1, x_2, ..., x_n\}$ where $x_i \in \mathbb{R}^d$
+        \item Data distribution $P_{\text{real}}(X)$
+    \end{itemize}
+    
+    Goal:
+    \begin{itemize}
+        \item Generate synthetic dataset $\hat{D} = \{\hat{x}_1, \hat{x}_2, ..., \hat{x}_m\}$
+        \item Such that $P_{\text{synthetic}}(X) \approx P_{\text{real}}(X)$
+        \item While preserving relationships and statistical properties
+    \end{itemize}
+\end{frame}
+
+\section{Datasets}
+\begin{frame}{Datasets}
+    We plan to use common benchmark datasets:
+    \begin{itemize}
+        \item Tabular data: Adult Census, Credit Scoring, Medical data
+        \item Time series data: ECG, financial time series
+        \item Mixed data types: categorical + numerical + datetime
+        \item Various dimensionality and sample sizes
+    \end{itemize}
+\end{frame}
+
+\section{Approaches}
+\begin{frame}{Generative Approaches}
+    \textbf{Traditional Generative Models:}
+    \begin{itemize}
+        \item Generative Adversarial Networks (GANs)
+            \begin{itemize}
+                \item CTGAN, TableGAN for tabular data
+            \end{itemize}
+        \item Variational Autoencoders (VAEs)
+            \begin{itemize}
+                \item TVAE, Copula-based VAEs
+            \end{itemize}
+        \item Flow-based models
+            \begin{itemize}
+                \item Normalizing flows, TabDDPM
+            \end{itemize}
+    \end{itemize}
+\end{frame}
+
+\begin{frame}{LLM-Based Approaches}
+    \textbf{Large Language Models (LLMs):}
+    \begin{itemize}
+        \item Prompt engineering for data generation
+        \item Fine-tuning LLMs on domain-specific data
+        \item TabLLM and similar architectures
+        \item Advantages: understanding complex patterns and relationships
+        \item Challenges: ensuring statistical fidelity
+    \end{itemize}
+\end{frame}
+
+\section{Evaluation Metrics}
+\begin{frame}{Evaluation Metrics}
+    \textbf{Statistical Fidelity:}
+    \begin{itemize}
+        \item Column-wise: KL divergence, Jensen-Shannon divergence
+        \item Correlation preservation: correlation difference
+        \item Machine learning efficacy: performance parity
+    \end{itemize}
+    
+    \textbf{Privacy Metrics:}
+    \begin{itemize}
+        \item Membership inference attack resistance
+        \item Attribute inference attack resistance
+        \item Distance to closest record
+    \end{itemize}
+\end{frame}
+
+\section{Baseline and Extensions}
+\begin{frame}{Baseline and Future Work}
+    \textbf{Baseline:}
+    \begin{itemize}
+        \item Synthetic Data Vault (SDV) library metrics as baseline
+        \item Compare our approaches against SOTA methods
+    \end{itemize}
+    
+    \textbf{Future Experimentation:}
+    \begin{itemize}
+        \item Building on existing literature
+        \item Hybrid approaches combining traditional + LLM methods
+        \item Domain-specific optimizations
+        \item Novel privacy-utility trade-off enhancements
+    \end{itemize}
+\end{frame}
+
+% Thank you slide
+\begin{frame}
+    \begin{center}
+        \Huge Thank You! \\
+        \vspace{0.5cm}
+        \Large Any Questions?
+    \end{center}
+\end{frame}
+
+\end{document}
